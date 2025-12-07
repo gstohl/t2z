@@ -11,8 +11,8 @@ name = "t2z"
 crate-type = ["cdylib", "staticlib", "rlib"]
 
 [dependencies]
-# Core PCZT library (official zcash librustzcash with append_transparent_signature support)
-pczt = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs", features = [
+# Core PCZT library
+pczt = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab", features = [
     "transparent",
     "orchard",
     "signer",
@@ -24,14 +24,14 @@ pczt = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-appen
 ] }
 
 # Zcash protocol libraries
-zcash_primitives = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs", features = ["transparent-inputs"] }
-zcash_address = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs" }
-zcash_protocol = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs" }
-zcash_transparent = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs", features = ["transparent-inputs"] }
-zcash_encoding = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs" }
+zcash_primitives = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab", features = ["transparent-inputs"] }
+zcash_address = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab" }
+zcash_protocol = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab" }
+zcash_transparent = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab", features = ["transparent-inputs"] }
+zcash_encoding = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab" }
 
 # Cryptography
-orchard = "0.11"
+orchard = "0.12"
 secp256k1 = "0.29"
 rand_core = "0.6"
 subtle = "2.5"
@@ -49,18 +49,11 @@ serde_json = "1.0"
 [dev-dependencies]
 hex = "0.4"
 sha2 = "0.10"
-zcash_proofs = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs" }
-zip321 = { git = "https://github.com/zcash/librustzcash.git", branch = "pczt-append-transparent-sigs" }
+zcash_proofs = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab" }
+zip321 = { git = "https://github.com/zcash/librustzcash.git", rev = "fe3a0fcbd665b896055e3c267cc966d18d1b98ab" }
 
 [build-dependencies]
 cbindgen = "0.26"
-
-[patch.crates-io]
-# Match exact versions used by librustzcash pczt-append-transparent-sigs branch
-halo2_gadgets = { git = "https://github.com/zcash/halo2", rev = "2308caf68c48c02468b66cfc452dad54e355e32f" }
-halo2_proofs = { git = "https://github.com/zcash/halo2", rev = "2308caf68c48c02468b66cfc452dad54e355e32f" }
-orchard = { git = "https://github.com/zcash/orchard.git", rev = "22d46302faf7fcfb53922160588e5a4c5bee07af" }
-sapling = { package = "sapling-crypto", git = "https://github.com/zcash/sapling-crypto.git", rev = "1d756ee69a2597db26b0858f446e6ed210c7426d" }
 
 [features]
 default = []
